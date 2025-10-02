@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "13281611271",
+    "project_id": "toxicfitness-9bcf3",
+    "storage_bucket": "toxicfitness-9bcf3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:13281611271:android:9a3634b9ad180972fd24a2",
+        "android_client_info": {
+          "package_name": "com.example.toxicfitness"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "13281611271-obuae6mvt7el7o6vsffdt6nvv2916ssi.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.toxicfitness",
+            "certificate_hash": "cf843e3c7d290d9cae6a820108bb9e26af4c9f61"
+          }
+        },
+        {
+          "client_id": "13281611271-5k47tbtuj9plaapltbf04m60ejhv884b.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC1Y3_QCX3gRCZkP4seoO6j6PU4TxC90QQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "13281611271-5k47tbtuj9plaapltbf04m60ejhv884b.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
