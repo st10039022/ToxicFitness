@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_marginBottom="10dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/meal_card_bg"
+    android:elevation="4dp">
+
+    <!-- Meal Name -->
+    <TextView
+        android:id="@+id/tvMealName"
+        android:text="Meal Name"
+        android:textColor="@android:color/white"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="6dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <!-- Calories -->
+    <TextView
+        android:id="@+id/tvMealCalories"
+        android:text="200 kcal"
+        android:textColor="#C7FF00"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="4dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <!-- Macros -->
+    <TextView
+        android:id="@+id/tvMealMacros"
+        android:text="P: 30g | C: 20g | F: 10g"
+        android:textColor="#DDDDDD"
+        android:textSize="14sp"
+        android:layout_marginBottom="6dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <!-- Ingredients -->
+    <TextView
+        android:id="@+id/tvMealIngredients"
+        android:text="• Chicken\n• Rice\n• Olive Oil"
+        android:textColor="#AAAAAA"
+        android:textSize="13sp"
+        android:lineSpacingExtra="2dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+</LinearLayout>

@@ -18,20 +18,21 @@ class LaunchScreen : AppCompatActivity() {
         binding = ActivityLaunchScreenBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        //Navigate to Register screen
-        binding.signUpButton.setOnClickListener {
-            startActivity(Intent(this, RegisterActivity::class.java))
-        }
-
-        //Navigate to Login screen
-        binding.LoginBtn.setOnClickListener {
-            startActivity(Intent(this, LoginActivity::class.java))
-        }
-
+        // Apply edge-to-edge insets safely
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
+        }
+
+        // Navigate to Register screen
+        binding.signUpButton.setOnClickListener {
+            startActivity(Intent(this, RegisterActivity::class.java))
+        }
+
+        // Navigate to Login screen
+        binding.LoginBtn.setOnClickListener {
+            startActivity(Intent(this, LoginActivity::class.java))
         }
     }
 }

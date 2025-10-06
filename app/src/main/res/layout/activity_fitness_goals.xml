@@ -13,6 +13,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <!-- Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -27,17 +28,87 @@
                 android:textColor="#FFFFFF"
                 android:textSize="28sp"
                 android:textStyle="bold"
-                android:layout_marginBottom="8dp"/>
+                android:layout_marginBottom="8dp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Let's personalize your fitness journey"
                 android:textColor="#99FFFFFF"
-                android:textSize="16sp"/>
+                android:textSize="16sp" />
         </LinearLayout>
 
-        <!--Gender Selection-->
+        <!-- Name -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Full Name"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:layout_marginBottom="4dp" />
+
+        <EditText
+            android:id="@+id/etName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter your full name"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#888888"
+            android:layout_marginBottom="16dp"
+            android:inputType="textPersonName" />
+
+        <!-- Activity Level -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Activity Level"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:layout_marginBottom="4dp" />
+
+        <Spinner
+            android:id="@+id/spinnerActivityLevel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            tools:ignore="SpinnerAdapter" />
+
+        <!-- Preferred Location -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Preferred Location"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:layout_marginBottom="4dp" />
+
+        <Spinner
+            android:id="@+id/spinnerPreferredLocation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            tools:ignore="SpinnerAdapter" />
+
+        <!-- Allergies -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Allergies"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:layout_marginBottom="4dp" />
+
+        <EditText
+            android:id="@+id/etAllergies"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter allergies (comma separated)"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#888888"
+            android:layout_marginBottom="24dp"
+            android:inputType="text" />
+
+        <!-- Gender Selection -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -45,7 +116,7 @@
             android:textColor="#FFFFFF"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:layout_marginBottom="16dp"/>
+            android:layout_marginBottom="16dp" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -54,7 +125,6 @@
             android:gravity="center"
             android:layout_marginBottom="32dp">
 
-            <!--Male-->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardMale"
                 android:layout_width="0dp"
@@ -62,11 +132,11 @@
                 android:layout_weight="1"
                 android:layout_marginEnd="12dp"
                 app:cardCornerRadius="20dp"
-                app:cardElevation="4dp"
+                app:cardElevation="6dp"
                 app:cardBackgroundColor="#2A2A2A"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="?attr/selectableItemBackground">
+                app:rippleColor="#00FFFF">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -92,7 +162,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!--Female-->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardFemale"
                 android:layout_width="0dp"
@@ -100,11 +169,11 @@
                 android:layout_weight="1"
                 android:layout_marginStart="12dp"
                 app:cardCornerRadius="20dp"
-                app:cardElevation="4dp"
+                app:cardElevation="6dp"
                 app:cardBackgroundColor="#2A2A2A"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="?attr/selectableItemBackground">
+                app:rippleColor="#FF10F0">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -131,14 +200,14 @@
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
 
-        <!--Age, Height & Weight-->
+        <!-- Number Pickers -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:layout_marginBottom="32dp">
 
-            <!--Age-->
+            <!-- Age -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -153,18 +222,15 @@
                     android:text="Age"
                     android:textColor="#FFFFFF"
                     android:textSize="16sp"
-                    android:layout_marginBottom="12dp"/>
+                    android:layout_marginBottom="12dp" />
 
                 <NumberPicker
                     android:id="@+id/agePicker"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:minValue="10"
-                    android:maxValue="100"
-                    android:wrapSelectorWheel="false"/>
+                    android:layout_height="wrap_content" />
             </LinearLayout>
 
-            <!--Height-->
+            <!-- Height -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -179,18 +245,15 @@
                     android:text="Height (cm)"
                     android:textColor="#FFFFFF"
                     android:textSize="16sp"
-                    android:layout_marginBottom="12dp"/>
+                    android:layout_marginBottom="12dp" />
 
                 <NumberPicker
                     android:id="@+id/heightPicker"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:minValue="100"
-                    android:maxValue="250"
-                    android:wrapSelectorWheel="false"/>
+                    android:layout_height="wrap_content" />
             </LinearLayout>
 
-            <!--Weight-->
+            <!-- Weight -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -205,19 +268,16 @@
                     android:text="Weight (kg)"
                     android:textColor="#FFFFFF"
                     android:textSize="16sp"
-                    android:layout_marginBottom="12dp"/>
+                    android:layout_marginBottom="12dp" />
 
                 <NumberPicker
                     android:id="@+id/weightPicker"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:minValue="30"
-                    android:maxValue="200"
-                    android:wrapSelectorWheel="false"/>
+                    android:layout_height="wrap_content" />
             </LinearLayout>
         </LinearLayout>
 
-        <!--Fitness Goals-->
+        <!-- Goal Selection -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -225,18 +285,15 @@
             android:textColor="#FFFFFF"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:layout_marginBottom="16dp"/>
+            android:layout_marginBottom="16dp" />
 
         <GridLayout
             android:id="@+id/gridGoals"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:columnCount="2"
-            android:rowCount="3"
-            android:alignmentMode="alignBounds"
             android:layout_marginBottom="32dp">
 
-            <!--Muscle Growth-->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardMuscle"
                 android:layout_width="0dp"
@@ -247,9 +304,9 @@
                 app:cardCornerRadius="16dp"
                 app:cardElevation="4dp"
                 app:cardBackgroundColor="#2A2A2A"
+                app:rippleColor="#CCFF00"
                 android:clickable="true"
-                android:focusable="true"
-                android:background="?attr/selectableItemBackground">
+                android:focusable="true">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -263,18 +320,17 @@
                         android:src="@drawable/muscles"
                         app:tint="#CCFF00"
                         android:layout_marginBottom="8dp"
-                        tools:ignore="ContentDescription"/>
+                        tools:ignore="ContentDescription" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Muscle Growth"
                         android:textColor="#CCFF00"
-                        android:textSize="14sp"/>
+                        android:textSize="14sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!--Fat Loss-->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardFatLoss"
                 android:layout_width="0dp"
@@ -285,9 +341,9 @@
                 app:cardCornerRadius="16dp"
                 app:cardElevation="4dp"
                 app:cardBackgroundColor="#2A2A2A"
+                app:rippleColor="#CCFF00"
                 android:clickable="true"
-                android:focusable="true"
-                android:background="?attr/selectableItemBackground">
+                android:focusable="true">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -301,20 +357,19 @@
                         android:src="@drawable/slim_body"
                         app:tint="#CCFF00"
                         android:layout_marginBottom="8dp"
-                        tools:ignore="ContentDescription"/>
+                        tools:ignore="ContentDescription" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Fat Loss"
                         android:textColor="#CCFF00"
-                        android:textSize="14sp"/>
+                        android:textSize="14sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
         </GridLayout>
 
-        <!--Continue Button-->
+        <!-- Continue Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnContinue"
             android:layout_width="match_parent"
@@ -326,7 +381,6 @@
             android:backgroundTint="#CCFF00"
             app:cornerRadius="30dp"
             app:elevation="8dp"
-            android:layout_marginBottom="16dp"/>
-
+            android:layout_marginBottom="16dp" />
     </LinearLayout>
 </ScrollView>

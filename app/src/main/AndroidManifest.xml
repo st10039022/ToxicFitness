@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!--Permissions-->
+    <!-- Permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
@@ -16,41 +16,52 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.ToxicFitness"
+        android:usesCleartextTraffic="true"
+        android:networkSecurityConfig="@xml/network_security_config"
         tools:targetApi="31">
+
+        <!-- Splash is the true launcher -->
         <activity
-            android:name=".FitnessGoalsActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ProfileActivity"
-            android:exported="false" />
-        <activity
-            android:name=".LaunchScreen"
+            android:name=".SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".RegisterActivity"
-            android:exported="false" />
-        <activity
-            android:name=".LoginActivity"
-            android:exported="false" />
-        <activity
-            android:name=".SplashActivity"
-            android:exported="false" />
-        <activity
-            android:name=".MainActivity"
-            android:exported="true" />
 
+        <!-- Launch screen (login/register choice) -->
+        <activity
+            android:name=".LaunchScreen"
+            android:exported="true"
+            android:theme="@style/Theme.ToxicFitness" />
+
+        <!-- Main app screen -->
+        <activity android:name=".MainActivity" android:exported="true" />
+
+        <!-- Meal plan -->
+        <activity
+            android:name=".MealPlanActivity"
+            android:exported="false"
+            android:label="Meal Plan" />
+
+        <!-- Other activities -->
+        <activity android:name=".FitnessGoalsActivity" android:exported="false" />
+        <activity android:name=".ProfileActivity" android:exported="false" />
+        <activity android:name=".RegisterActivity" android:exported="false" />
+        <activity android:name=".LoginActivity" android:exported="false" />
+        <activity android:name=".ApiTestActivity" android:exported="false" tools:node="remove" />
+
+        <!--Workout plan activity -->
+        <activity android:name=".WorkoutPlanActivity" android:exported="false" />
+
+        <!-- Google Maps + Play Services -->
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyAuykMermtyVaJG1beAP0SB29hTTpFOU4c" />
         <meta-data
             android:name="com.google.android.gms.version"
             android:value="@integer/google_play_services_version" />
-    </application>
 
+    </application>
 </manifest>
