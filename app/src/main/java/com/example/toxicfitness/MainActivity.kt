@@ -40,27 +40,23 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        // PROFILE BUTTON
+        // -------------------- NAVIGATION --------------------
         findViewById<ImageButton>(R.id.ProfileBtn).setOnClickListener {
             startActivity(Intent(this, ProfileActivity::class.java))
         }
 
-        // FITNESS GOALS CARD
         binding.cardFitnessGoals.setOnClickListener {
             startActivity(Intent(this, FitnessGoalsActivity::class.java))
         }
 
-        // NUTRITION CARD → Opens Meal Plan screen
         findViewById<ImageView>(R.id.btnNutrition).setOnClickListener {
             startActivity(Intent(this, MealPlanActivity::class.java))
         }
 
-        // WORKOUTS CARD → Opens Workout Plan screen
         findViewById<ImageView>(R.id.btnWorkouts).setOnClickListener {
             startActivity(Intent(this, WorkoutPlanActivity::class.java))
         }
 
-        // Optional: Notifications Button
         findViewById<ImageButton>(R.id.btnNotifications).setOnClickListener {
             Toast.makeText(this, "Notifications coming soon!", Toast.LENGTH_SHORT).show()
         }
@@ -84,14 +80,13 @@ class MainActivity : AppCompatActivity() {
                 val userGoal = goalSnapshot.toObject(UserGoal::class.java)
 
                 if (userGoal == null) {
+                    Log.d("MainActivity", "No user goals found yet. Skipping meal plan generation.")
                     runOnUiThread {
                         Toast.makeText(
                             this@MainActivity,
-                            "Please set your fitness goals first!",
+                            "Welcome! You can set your fitness goals anytime to unlock meal plans.",
                             Toast.LENGTH_LONG
                         ).show()
-                        startActivity(Intent(this@MainActivity, FitnessGoalsActivity::class.java))
-                        finish()
                     }
                     return@launch
                 }
@@ -146,7 +141,14 @@ class MainActivity : AppCompatActivity() {
 
                 val userGoal = goalSnapshot.toObject(UserGoal::class.java)
                 if (userGoal == null) {
-                    Log.w("MainActivity", "User goal not found. Cannot generate workout plan.")
+                    Log.d("MainActivity", "No user goals found yet. Skipping workout plan generation.")
+                    runOnUiThread {
+                        Toast.makeText(
+                            this@MainActivity,
+                            "Set your fitness goals to generate custom workout plans.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
                     return@launch
                 }
 

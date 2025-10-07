@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "13281611271-gfdigkkblj7ima6e00outlaa27c3iaud.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.toxicfitness",
+            "certificate_hash": "6c8aa212527dceb3be0de1b2388527174babdca3"
+          }
+        },
+        {
           "client_id": "13281611271-obuae6mvt7el7o6vsffdt6nvv2916ssi.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
